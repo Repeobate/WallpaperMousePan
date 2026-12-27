@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>body{margin:0;overflow:hidden;background:black}video{width:100vw;height:100vh;object-fit:cover;display:block}</style></head>
+<body><video id="desktopPanVideo" autoplay loop muted playsinline src="desktop-pan.webm"></video>
+<script>
+(function(){
+ var v=document.getElementById('desktopPanVideo');
+ window.wallpaperPropertyListener={
+   applyUserProperties:function(p){if(p.panvolume){v.volume=p.panvolume.value/100;v.muted=!v.volume}},
+   setPaused:function(paused){if(paused)v.pause();else v.play().catch(function(){})}
+ };
+})();
+</script>
+<script src="desktop-pan.js"></script></body></html>
